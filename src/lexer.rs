@@ -16,31 +16,18 @@ pub fn lex(input: &str) -> Vec<Tokens> {
     let mut token_builder: String = String::from("");
 
     for character in input.chars() {
-        let next: Option<Tokens> = match character {
-            '{' => Some(Tokens::OpenBrace),
-            '}' => Some(Tokens::CloseBrace),
-            '(' => Some(Tokens::OpenParenthesis),
-            ')' => Some(Tokens::CloseParenthesis),
-            ';' => Some(Tokens::Semicolon),
-            _ => None
-        };
+        let control_char: Option<Tokens> = lex_character(character);
 
-        if next.is_none() {
-            if character.is_alphanumeric() {
-                token_builder.push(character);
-                continue;
-            } else {
-                lex_token_builder(&token_builder, &mut tokens);
-                token_builder.clear();
-                continue;
-            }
+        if control_char.is_none() && character.is_alphanumeric() {
+            token_builder.push(character);
+            continue;
         }
 
-        if next.is_some() {
-            lex_token_builder(&token_builder, &mut tokens);
-            token_builder.clear();
-            tokens.push(next.unwrap());
-            continue;
+        lex_token_builder(&token_builder, &mut tokens);
+        token_builder.clear();
+
+        if control_char.is_some() {
+            tokens.push(control_char.unwrap());
         }
     }
 
@@ -48,12 +35,21 @@ pub fn lex(input: &str) -> Vec<Tokens> {
     tokens
 }
 
+fn lex_character(character: char) -> Option<Tokens>{
+    match character {
+        '{' => Some(Tokens::OpenBrace),
+        '}' => Some(Tokens::CloseBrace),
+        '(' => Some(Tokens::OpenParenthesis),
+        ')' => Some(Tokens::CloseParenthesis),
+        ';' => Some(Tokens::Semicolon),
+        _ => None
+    }
+}
+
 fn lex_token_builder(word: &str, tokens: &mut Vec<Tokens>) {
     if word.len() == 0 {
         return;
-    }
-
-    if word == "int" {
+    } else if word == "int" {
         tokens.push(Tokens::DataType);
     } else if word == "return" {
         tokens.push(Tokens::Return);
