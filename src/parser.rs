@@ -36,13 +36,13 @@ pub fn parse(input: Vec<Token>) -> Symbol {
 }
 
 fn parse_function(tokens: &mut VecDeque<Token>) -> Symbol {
-    let data_type: Token = verify_token(tokens, Token::DataType);
-    let id: Token = verify_token(tokens, Token::Identifier);
-    verify_token(tokens, Token::OpenParenthesis);
-    verify_token(tokens, Token::CloseParenthesis);
-    verify_token(tokens, Token::OpenBrace);
+    let data_type: Token = verify_token(tokens, "DataType");
+    let id: Token = verify_token(tokens, "Identifier");
+    verify_token(tokens, "OpenParenthesis");
+    verify_token(tokens, "CloseParenthesis");
+    verify_token(tokens, "OpenBrace");
     let statement: Symbol = parse_statement(tokens);
-    verify_token(tokens, Token::CloseBrace);
+    verify_token(tokens, "CloseBrace");
     Symbol::Function {
         data_type: data_type,
         id: id,
@@ -51,9 +51,9 @@ fn parse_function(tokens: &mut VecDeque<Token>) -> Symbol {
 }
 
 fn parse_statement(tokens: &mut VecDeque<Token>) -> Symbol {
-    let ret: Token = verify_token(tokens, Token::Return);
+    let ret: Token = verify_token(tokens, "Return");
     let exp: Symbol = parse_expression(tokens);
-    verify_token(tokens, Token::Semicolon);
+    verify_token(tokens, "Semicolon");
     Symbol::Statement {
         ret: ret,
         exp: Box::new(exp)
@@ -61,19 +61,19 @@ fn parse_statement(tokens: &mut VecDeque<Token>) -> Symbol {
 }
 
 fn parse_expression(tokens: &mut VecDeque<Token>) -> Symbol {
-    let value: Token = verify_token(tokens, Token::Integer);
+    let value: Token = verify_token(tokens, "Integer");
     Symbol::Expression {
         value: value
     }
 }
 
-fn verify_token(tokens: &mut VecDeque<Token>, expected_type: Token) -> Token {
+fn verify_token(tokens: &mut VecDeque<Token>, expected_type: &str) -> Token {
     let token: Token = match tokens.pop_front() {
         Some(x) => x,
         _ => panic!("Unexpected end of tokens")
     };
-    if token != expected_type {
-        panic!("Token {:?} was not expected type {:?}", token, expected_type);
+    if token.to_string() != expected_type {
+        panic!("Token {} was not expected type {}", token, expected_type);
     } else {
         token
     }
