@@ -5,11 +5,13 @@ mod tests;
 use std::fs;
 
 mod lexer;
+mod parser;
 
-const SRC_FILE: &str = "src/tests/test_data/stage1/return_2.c";
+const SRC_FILE: &str = "src/tests/test_data/stage1/newlines.c";
 
 fn main() {
     let contents = fs::read_to_string(SRC_FILE).expect("Failed to read file");
     let tokens = lexer::lex(&contents);
-    dbg!(tokens);
+    let program = parser::parse(tokens);
+    dbg!(program);
 }
