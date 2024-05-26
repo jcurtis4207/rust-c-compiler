@@ -19,7 +19,7 @@ pub enum Symbol {
     },
     Function {
         data_type: Token,
-        id: Token,
+        function_name: Token,
         statement: Box<Symbol>
     },
     Program {
@@ -37,7 +37,7 @@ pub fn parse(input: Vec<Token>) -> Symbol {
 
 fn parse_function(tokens: &mut VecDeque<Token>) -> Symbol {
     let data_type: Token = verify_token(tokens, "DataType");
-    let id: Token = verify_token(tokens, "Identifier");
+    let function_name: Token = verify_token(tokens, "Identifier");
     verify_token(tokens, "OpenParenthesis");
     verify_token(tokens, "CloseParenthesis");
     verify_token(tokens, "OpenBrace");
@@ -45,7 +45,7 @@ fn parse_function(tokens: &mut VecDeque<Token>) -> Symbol {
     verify_token(tokens, "CloseBrace");
     Symbol::Function {
         data_type: data_type,
-        id: id,
+        function_name: function_name,
         statement: Box::new(statement)
     }
 }

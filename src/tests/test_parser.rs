@@ -17,7 +17,7 @@ fn parse_return_2() {
     let expected = Symbol::Program {
         function: Box::new(Symbol::Function {
             data_type: Token::DataType(String::from("int")),
-            id: Token::Identifier(String::from("main")),
+            function_name: Token::Identifier(String::from("main")),
             statement: Box::new(Symbol::Statement {
                 ret: Token::Return,
                 exp: Box::new(Symbol::Expression {
