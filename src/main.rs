@@ -8,7 +8,7 @@ mod lexer;
 mod parser;
 mod generator;
 
-const SRC_FILE: &str = "src/tests/test_data/stage1/return_2.c";
+const SRC_FILE: &str = "src/tests/test_data/stage_2/valid/not_zero.c";
 const OUTPUT_FILE: &str = "target/assembly.s";
 
 fn main() {

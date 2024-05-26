@@ -197,3 +197,214 @@ fn lex_wrong_case() {
     ];
     assert_eq!(actual, expected);
 }
+
+/* Stage 2 Valid */
+#[test]
+fn lex_bitwise() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/bitwise.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('~'),
+        Token::Integer(12),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_bitwise_zero() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/bitwise_zero.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('~'),
+        Token::Integer(0),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_neg() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/neg.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('-'),
+        Token::Integer(5),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_nested_ops() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/nested_ops.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::UnaryOperator('-'),
+        Token::Integer(3),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_nested_ops_2() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/nested_ops_2.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('-'),
+        Token::UnaryOperator('~'),
+        Token::Integer(0),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_not_five() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/not_five.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::Integer(5),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_not_zero() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/valid/not_zero.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::Integer(0),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+/* Stage 2 Invalid */
+#[test]
+fn lex_missing_const() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/invalid/missing_const.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_missing_semicolon() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/invalid/missing_semicolon.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::Integer(5),
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_nested_missing_const() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/invalid/nested_missing_const.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::UnaryOperator('!'),
+        Token::UnaryOperator('~'),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}
+
+#[test]
+fn lex_wrong_order() {
+    let contents = fs::read_to_string(TEST_DATA.to_string() + "stage_2/invalid/wrong_order.c").unwrap();
+    let actual = lex(&contents);
+    let expected = vec![
+        Token::DataType(String::from("int")),
+        Token::Identifier(String::from("main")),
+        Token::OpenParenthesis,
+        Token::CloseParenthesis,
+        Token::OpenBrace,
+        Token::Return,
+        Token::Integer(4),
+        Token::UnaryOperator('-'),
+        Token::Semicolon,
+        Token::CloseBrace
+    ];
+    assert_eq!(actual, expected);
+}

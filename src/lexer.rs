@@ -10,7 +10,8 @@ pub enum Token {
     DataType(String),
     Return,
     Identifier(String),
-    Integer(u64)
+    Integer(u64),
+    UnaryOperator(char)
 }
 
 impl fmt::Display for Token {
@@ -38,6 +39,13 @@ impl Token {
         match self {
             Token::Integer(x) => *x,
             _ => panic!("Expected token with integer value")
+        }
+    }
+
+    pub fn get_char(&self) -> char {
+        match self {
+            Token::UnaryOperator(x) => *x,
+            _ => panic!("Expected token with char value")
         }
     }
 }
@@ -73,6 +81,9 @@ fn lex_character(character: char) -> Option<Token>{
         '(' => Some(Token::OpenParenthesis),
         ')' => Some(Token::CloseParenthesis),
         ';' => Some(Token::Semicolon),
+        '-' => Some(Token::UnaryOperator('-')),
+        '~' => Some(Token::UnaryOperator('~')),
+        '!' => Some(Token::UnaryOperator('!')),
         _ => None
     }
 }
