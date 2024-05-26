@@ -9,60 +9,61 @@ use std::collections::VecDeque;
 */
 
 #[derive(Debug, PartialEq)]
-pub enum Symbol {
-    Expression {
-        value: Token
-    },
-    Statement {
-        ret: Token,
-        exp: Box<Symbol>
-    },
-    Function {
-        data_type: Token,
-        function_name: Token,
-        statement: Box<Symbol>
-    },
-    Program {
-        function: Box<Symbol>
-    }
+pub struct Expression {
+    pub value: Token
+}
+#[derive(Debug, PartialEq)]
+pub struct Statement {
+    pub ret: Token,
+    pub exp: Expression
+}
+#[derive(Debug, PartialEq)]
+pub struct Function {
+    pub data_type: Token,
+    pub function_name: Token,
+    pub statement: Statement
+}
+#[derive(Debug, PartialEq)]
+pub struct Program {
+    pub function: Function
 }
 
-pub fn parse(input: Vec<Token>) -> Symbol {
+pub fn parse(input: Vec<Token>) -> Program {
     let mut tokens: VecDeque<Token> = VecDeque::from(input);
-    let function: Symbol = parse_function(&mut tokens);
-    Symbol::Program {
-        function: Box::new(function)
+    let function: Function = parse_function(&mut tokens);
+    Program {
+        function: function
     }
 }
 
-fn parse_function(tokens: &mut VecDeque<Token>) -> Symbol {
+fn parse_function(tokens: &mut VecDeque<Token>) -> Function {
     let data_type: Token = verify_token(tokens, "DataType");
     let function_name: Token = verify_token(tokens, "Identifier");
     verify_token(tokens, "OpenParenthesis");
     verify_token(tokens, "CloseParenthesis");
     verify_token(tokens, "OpenBrace");
-    let statement: Symbol = parse_statement(tokens);
+    let statement: Statement = parse_statement(tokens);
     verify_token(tokens, "CloseBrace");
-    Symbol::Function {
+    Function {
         data_type: data_type,
         function_name: function_name,
-        statement: Box::new(statement)
+        statement: statement
     }
 }
 
-fn parse_statement(tokens: &mut VecDeque<Token>) -> Symbol {
+fn parse_statement(tokens: &mut VecDeque<Token>) -> Statement {
     let ret: Token = verify_token(tokens, "Return");
-    let exp: Symbol = parse_expression(tokens);
+    let exp: Expression = parse_expression(tokens);
     verify_token(tokens, "Semicolon");
-    Symbol::Statement {
+    Statement {
         ret: ret,
-        exp: Box::new(exp)
+        exp: exp
     }
 }
 
-fn parse_expression(tokens: &mut VecDeque<Token>) -> Symbol {
+fn parse_expression(tokens: &mut VecDeque<Token>) -> Expression {
     let value: Token = verify_token(tokens, "Integer");
-    Symbol::Expression {
+    Expression {
         value: value
     }
 }

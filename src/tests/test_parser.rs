@@ -14,17 +14,17 @@ fn parse_return_2() {
         Token::Semicolon,
         Token::CloseBrace
     ];
-    let expected = Symbol::Program {
-        function: Box::new(Symbol::Function {
+    let expected = Program {
+        function: Function {
             data_type: Token::DataType(String::from("int")),
             function_name: Token::Identifier(String::from("main")),
-            statement: Box::new(Symbol::Statement {
+            statement: Statement {
                 ret: Token::Return,
-                exp: Box::new(Symbol::Expression {
+                exp: Expression {
                     value: Token::Integer(2)
-                })
-            })
-        })
+                }
+            }
+        }
     };
     let program = parse(tokens);
     assert_eq!(program, expected);

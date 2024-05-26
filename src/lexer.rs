@@ -25,6 +25,23 @@ impl fmt::Display for Token {
     }
 }
 
+impl Token {
+    pub fn get_string(&self) -> &str {
+        match self {
+            Token::DataType(x) => x,
+            Token::Identifier(x) => x,
+            _ => panic!("Expected token with string value")
+        }
+    }
+
+    pub fn get_integer(&self) -> u64 {
+        match self {
+            Token::Integer(x) => *x,
+            _ => panic!("Expected token with integer value")
+        }
+    }
+}
+
 pub fn lex(input: &str) -> Vec<Token> {
     let mut tokens: Vec<Token> = Vec::new();
     let mut token_builder: String = String::from("");
